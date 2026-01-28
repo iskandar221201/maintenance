@@ -1,0 +1,165 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Sedang Dalam Perbaikan - AMS</title>
+		<meta name="description" content="Website sedang dalam perbaikan. Kami akan segera kembali!" />
+	</head>
+	<body>
+		<div class="container">
+			<!-- Floating particles background -->
+			<div class="particles">
+				{[...Array(20)].map((_, i) => (
+					<div class="particle" style={`--delay: ${i * 0.2}s; --x: ${Math.random() * 100}%; --duration: ${5 + Math.random() * 10}s;`}></div>
+				))}
+			</div>
+
+			<!-- Main content -->
+			<div class="content">
+				<!-- Logo -->
+				<div class="logo-container">
+					<img src="/logo.svg" alt="AMS Logo" class="logo" />
+				</div>
+
+				<!-- Damaged building with workers -->
+				<div class="building-scene">
+					<!-- The damaged building -->
+					<div class="building-wrapper">
+						<img src="/damaged-building.png" alt="Building Under Construction" class="building" />
+						
+						<!-- Construction overlay effects -->
+						<div class="construction-overlay">
+							<!-- Scaffolding -->
+							<div class="scaffolding scaffolding-left"></div>
+							<div class="scaffolding scaffolding-right"></div>
+							
+							<!-- Crane -->
+							<div class="crane">
+								<div class="crane-arm"></div>
+								<div class="crane-hook"></div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Animated workers -->
+					<div class="workers">
+						<!-- Worker 1 - Left side with hammer -->
+						<div class="worker worker-1">
+							<div class="worker-body">
+								<div class="hard-hat"></div>
+								<div class="worker-torso"></div>
+								<div class="worker-arm worker-arm-hammer"></div>
+								<div class="hammer"></div>
+							</div>
+						</div>
+
+						<!-- Worker 2 - Right side with wrench -->
+						<div class="worker worker-2">
+							<div class="worker-body">
+								<div class="hard-hat"></div>
+								<div class="worker-torso"></div>
+								<div class="worker-arm worker-arm-wrench"></div>
+								<div class="wrench"></div>
+							</div>
+						</div>
+
+						<!-- Worker 3 - Center with drill -->
+						<div class="worker worker-3">
+							<div class="worker-body">
+								<div class="hard-hat"></div>
+								<div class="worker-torso"></div>
+								<div class="worker-arm worker-arm-drill"></div>
+								<div class="drill"></div>
+							</div>
+						</div>
+
+						<!-- Worker 4 - Moving left to right -->
+						<div class="worker worker-4">
+							<div class="worker-body walking">
+								<div class="hard-hat"></div>
+								<div class="worker-torso"></div>
+								<div class="worker-legs">
+									<div class="leg leg-left"></div>
+									<div class="leg leg-right"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Flying sparks and tools -->
+					<div class="sparks">
+						{[...Array(15)].map((_, i) => (
+							<div class="spark" style={`--spark-delay: ${i * 0.3}s; --spark-x: ${20 + Math.random() * 60}%; --spark-y: ${30 + Math.random() * 40}%;`}></div>
+						))}
+					</div>
+				</div>
+
+				<!-- Maintenance text -->
+				<div class="message-box">
+					<h1 class="title">
+						<span class="title-word">Sedang</span>
+						<span class="title-word">Dalam</span>
+						<span class="title-word">Perbaikan</span>
+					</h1>
+					<p class="subtitle">
+						Tim kami sedang bekerja keras untuk meningkatkan pengalaman Anda.
+						<br />
+						<strong>Kami akan segera kembali!</strong>
+					</p>
+				</div>
+
+				<!-- Progress bar -->
+				<div class="progress-container">
+					<div class="progress-label">
+						<span>Progress Perbaikan</span>
+						<span class="progress-percentage" id="progress-text">0%</span>
+					</div>
+					<div class="progress-bar">
+						<div class="progress-fill" id="progress-fill"></div>
+						<div class="progress-glow"></div>
+					</div>
+				</div>
+
+				<!-- Contact info -->
+				
+			</div>
+		</div>
+
+		<!-- Progress animation script -->
+		<script>
+			// Animate progress bar
+			let progress = 0;
+			const progressFill = document.getElementById('progress-fill');
+			const progressText = document.getElementById('progress-text');
+			
+			function updateProgress() {
+				if (progress < 85) {
+					progress += Math.random() * 2;
+					if (progress > 85) progress = 85;
+				}
+				
+				progressFill.style.width = progress + '%';
+				progressText.textContent = Math.floor(progress) + '%';
+			}
+			
+			setInterval(updateProgress, 500);
+
+			// Add random sparkle effects
+			setInterval(() => {
+				const building = document.querySelector('.building-wrapper');
+				const sparkle = document.createElement('div');
+				sparkle.className = 'sparkle-effect';
+				sparkle.style.left = (Math.random() * 100) + '%';
+				sparkle.style.top = (Math.random() * 100) + '%';
+				building.appendChild(sparkle);
+				
+				setTimeout(() => sparkle.remove(), 1000);
+			}, 2000);
+		</script>
+	</body>
+</html>
