@@ -88,7 +88,7 @@ body {
 }
 
 .logo {
-  height: 60px;
+  height: 32px;
   width: auto;
   filter: brightness(0) invert(1) drop-shadow(0 0 15px var(--primary-glow));
   transition: transform 0.3s ease;
